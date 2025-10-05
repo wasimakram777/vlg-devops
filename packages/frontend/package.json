@@ -1,0 +1,45 @@
+{
+  "name": "nuxt-app",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.12.3+sha512.467df2c586056165580ad6dfb54ceaad94c5a30f80893ebdec5a44c5aa73c205ae4a5bb9d5ed6bb84ea7c249ece786642bbb49d06a307df218d03da41c317417",
+  "scripts": {
+    "build": "nuxt build",
+    "lint": "eslint .",
+    "start": "node .output/server/index.mjs",
+    "prod": "pm2 start ecosystem.config.cjs",
+    "lint:fix": "eslint . --fix",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
+  },
+  "dependencies": {
+    "@antfu/eslint-config": "^5.2.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "daisyui": "5.0.50",
+    "nuxt": "^4.0.3",
+    "pm2": "^6.0.8",
+    "tailwindcss": "4.1.11",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vue/eslint-config-typescript": "^13.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-nuxt": "4.0.0",
+    "eslint-plugin-unused-imports": "^3.2.0",
+    "eslint-plugin-vitest": "0.5.4",
+    "eslint-plugin-vue": "^9.28.0",
+    "prettier": "^3.3.3",
+    "typescript": "5.5.4",
+    "vitest": "^2.0.0"
+  }
+}

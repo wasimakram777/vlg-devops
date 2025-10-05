@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: vgl
+spec:
+  template:
+    spec:
+      containers:
+        - name: frontend
+          image: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/vgl-frontend:CHANGE_ME_SHA
+          env:
+            - name: NUXT_PUBLIC_API_ENVIRONMENT
+              value: "prod"
+            - name: NUXT_PUBLIC_BACKEND_BASE
+              value: "http://backend.vgl.svc.cluster.local:8080"

@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: vgl
+spec:
+  template:
+    spec:
+      containers:
+        - name: backend
+          image: 000000000000.dkr.ecr.eu-central-1.amazonaws.com/vgl-backend:CHANGE_ME_SHA
+          env:
+            - name: HTTP_HOST
+              value: "0.0.0.0"
+            - name: HTTP_PORT
+              value: "8080"

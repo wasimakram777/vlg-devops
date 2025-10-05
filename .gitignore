@@ -1,0 +1,52 @@
+# --- OS / Editors ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+.eslintcache
+
+# --- Env files (keep examples) ---
+.env
+.env.*
+!.env.example
+
+# --- Node / pnpm ---
+node_modules/
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Nuxt / Vite outputs ---
+.nuxt/
+.output/
+.vite/
+**/.nuxt/
+**/.output/
+**/.vite/
+dist/
+**/dist/
+
+# --- Tests / Coverage ---
+coverage/
+**/coverage/
+.jest/
+.nyc_output/
+
+# --- TypeScript ---
+*.tsbuildinfo
+
+# --- Temporary / caches ---
+tmp/
+temp/
+*.local
+
+# --- PHP / Composer (backend) ---
+vendor/
+**/vendor/
+
+# --- Build artifacts (keep Dockerfiles/k8s manifests tracked) ---
+*.log
+logs/

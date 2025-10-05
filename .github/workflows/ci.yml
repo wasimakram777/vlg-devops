@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Install pnpm first (puts pnpm on PATH)
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+
+      # Setup Node and enable pnpm caching
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          # Tell the cache where the lockfile lives (monorepo)
+          cache-dependency-path: packages/frontend/pnpm-lock.yaml
+
+      # ---- Frontend ----
+      - name: Install frontend deps
+        working-directory: packages/frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Frontend tests
+        working-directory: packages/frontend
+        run: pnpm test -- --run
+
+      - name: Frontend lint
+        working-directory: packages/frontend
+        run: pnpm lint
+
+      # ---- Backend ----
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Composer cache dir
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('packages/backend/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install backend deps
+        working-directory: packages/backend
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Backend lint
+        working-directory: packages/backend
+        run: composer lint || true
